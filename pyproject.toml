@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "simple-oscilloscope"
+version = "1.0.0"
+description = "通过串口/TCP接收数据并实时显示波形的简易示波器"
+readme = "README.md"
+license = { text = "MIT" }
+keywords = ["oscilloscope", "serial", "tcp", "waveform", "示波器"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: System :: Hardware",
+]
+
+dependencies = [
+    "pyserial>=3.5",
+    "numpy>=1.20",
+    "matplotlib>=3.5",
+]
+
+[project.scripts]
+oscilloscope = "oscilloscope_tcp:main"
+oscilloscope-sender = "virtual_serial_sender:main"
+
+[tool.setuptools.packages.find]
+include = ["*"]
